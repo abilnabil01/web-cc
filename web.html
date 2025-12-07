@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEB Mekii - Secure File Storage</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+      }
+
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #8b5cf6;
+        --danger: #ef4444;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --dark: #1f2937;
+        --light: #f9fafb;
+        --gray: #6b7280;
+        --gray-light: #e5e7eb;
+        --card-bg: #ffffff;
+        --sidebar-bg: #1e293b;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        margin: 0;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .card {
+        background-color: white;
+        overflow: hidden;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        min-height: 600px;
+      }
+
+      /* Animated Background Side */
+      .animated-side {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        position: relative;
+        overflow: hidden;
+        padding: 40px;
+        min-width: 400px;
+      }
+
+      .animated-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .floating-element {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 20s infinite linear;
+      }
+
+      .floating-element:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+      }
+
+      .floating-element:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        bottom: -50px;
+        right: -50px;
+        animation-delay: -5s;
+      }
+
+      .floating-element:nth-child(3) {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        right: 100px;
+        animation-delay: -10s;
+      }
+
+      .animated-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 500px;
+      }
+
+      .animated-logo {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          rgba(255, 255, 255, 0.8) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .animated-tagline {
+        opacity: 0.9;
+        font-size: 1.3rem;
+        line-height: 1.8;
+        font-weight: 300;
+        margin-bottom: 40px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .animated-features {
+        text-align: left;
+        margin-top: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .animated-feature {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        opacity: 0.9;
+        padding: 10px;
+        border-radius: 12px;
+        transition: all 0.3s;
+      }
+
+      .animated-feature:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(10px);
+      }
+
+      .animated-feature span {
+        margin-right: 15px;
+        font-size: 1.5rem;
+      }
+
+      .animated-feature:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Form Container */
+      .form-side {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--light);
+        padding: 50px;
+        min-width: 500px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-switch-container {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+      }
+
+      .form-switch-wrapper {
+        display: flex;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 200%;
+        height: 100%;
+      }
+
+      .form-container {
+        width: 50%;
+        max-width: 450px;
+        position: relative;
+        z-index: 2;
+        animation: slideUp 0.8s ease-out;
+        flex-shrink: 0;
+        padding: 0 20px;
+      }
+
+      .form-header {
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .form-logo {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 15px;
+        display: inline-block;
+      }
+
+      .form-title {
+        font-size: 2.2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+        font-weight: 700;
+        text-align: center;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--gray) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .form-subtitle {
+        color: var(--gray);
+        margin-bottom: 40px;
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--dark);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+      }
+
+      .form-input-wrapper {
+        position: relative;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 16px 20px 16px 50px;
+        border: 2px solid var(--gray-light);
+        background: white;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-input:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .form-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+        font-size: 1.2rem;
+        transition: all 0.3s;
+      }
+
+      .form-input:focus + .form-icon {
+        color: var(--primary);
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--gray);
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s;
+      }
+
+      .password-toggle:hover {
+        color: var(--primary);
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 14px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        transition: all 0.3s;
+        margin-top: 20px;
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+      }
+
+      .login-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .login-btn::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+      }
+
+      .login-btn:focus:not(:active)::after {
+        animation: ripple 1s ease-out;
+      }
+
+      .form-footer {
+        margin-top: 35px;
+        text-align: center;
+        color: var(--gray);
+        padding-top: 25px;
+        border-top: 1px solid var(--gray-light);
+      }
+
+      .form-footer p {
+        margin-bottom: 15px;
+      }
+
+      .form-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        padding: 5px 0;
+        transition: all 0.3s;
+      }
+
+      .form-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        transition: width 0.3s;
+      }
+
+      .form-link:hover::after {
+        width: 100%;
+      }
+
+      .social-login {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        justify-content: center;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 14px;
+        border: 2px solid var(--gray-light);
+        background: white;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--dark);
+      }
+
+      .social-btn:hover {
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-btn.google:hover {
+        background: #f8f8f8;
+        border-color: #db4437;
+        color: #db4437;
+      }
+
+      .social-btn.github:hover {
+        background: #f8f8f8;
+        border-color: #333;
+        color: #333;
+      }
+
+      /* Dashboard Styles */
+      .dashboard-section {
+        width: 100%;
+        height: 100vh;
+        background: var(--light);
+        overflow: auto;
+      }
+
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: var(--sidebar-bg);
+        color: white;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-header {
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .sidebar-logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 5px;
+        letter-spacing: -0.5px;
+      }
+
+      .sidebar-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        margin: 5px 0;
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .nav-item.active {
+        background: var(--primary);
+        color: white;
+      }
+
+      .nav-icon {
+        margin-right: 12px;
+        font-size: 1.2rem;
+      }
+
+      .logout-btn {
+        margin-top: auto;
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .logout-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+        background: var(--light);
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .greeting h1 {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .greeting p {
+        color: var(--gray);
+        font-size: 1rem;
+      }
+
+      .quick-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      .action-btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .action-btn.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .action-btn.primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+      }
+
+      .action-btn.secondary {
+        background: var(--gray-light);
+        color: var(--dark);
+      }
+
+      .action-btn.secondary:hover {
+        background: var(--gray);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .page-content {
+        display: none;
+      }
+
+      .page-content.active {
+        display: block;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .stat-icon.blue {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary);
+      }
+
+      .stat-icon.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+      }
+
+      .stat-icon.orange {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+      }
+
+      .stat-icon.red {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .file-section {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .section-header h2 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      .search-box {
+        position: relative;
+        width: 300px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 20px 12px 45px;
+        border: 2px solid var(--gray-light);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .search-input:focus {
+        border-color: var(--primary);
+        outline: none;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+      }
+
+      .file-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .file-card {
+        background: var(--light);
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s;
+        border: 1px solid transparent;
+      }
+
+      .file-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .file-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 15px;
+      }
+
+      .file-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      .file-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .file-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .file-btn.download {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+      }
+
+      .file-btn.download:hover {
+        background: var(--success);
+        color: white;
+      }
+
+      .file-btn.delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+      }
+
+      .file-btn.delete:hover {
+        background: var(--danger);
+        color: white;
+      }
+
+      .file-name {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--dark);
+        word-break: break-word;
+      }
+
+      .file-meta {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 40px;
+        color: var(--gray);
+      }
+
+      .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+      }
+
+      .empty-state h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      /* Files Page */
+      .files-page {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .files-header {
+        margin-bottom: 30px;
+      }
+
+      .files-header h1 {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .files-header p {
+        color: var(--gray);
+      }
+
+      .files-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .files-filter {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid var(--gray-light);
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--primary);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .files-list {
+        margin-top: 20px;
+      }
+
+      .file-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .file-table th {
+        text-align: left;
+        padding: 15px;
+        border-bottom: 2px solid var(--gray-light);
+        color: var(--gray);
+        font-weight: 600;
+      }
+
+      .file-table td {
+        padding: 15px;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .file-table tr:hover {
+        background: var(--light);
+      }
+
+      /* Upload Page */
+      .upload-page {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .upload-header {
+        margin-bottom: 30px;
+      }
+
+      .upload-header h1 {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .upload-header p {
+        color: var(--gray);
+      }
+
+      .upload-zone {
+        border: 3px dashed var(--primary);
+        border-radius: 16px;
+        padding: 60px 30px;
+        text-align: center;
+        margin-bottom: 30px;
+        background: rgba(99, 102, 241, 0.05);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .upload-zone:hover {
+        background: rgba(99, 102, 241, 0.1);
+      }
+
+      .upload-zone.dragover {
+        background: rgba(99, 102, 241, 0.15);
+        border-color: var(--primary-dark);
+      }
+
+      .upload-zone-icon {
+        font-size: 3.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .upload-instructions {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .instruction {
+        text-align: center;
+        max-width: 200px;
+      }
+
+      .instruction-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--primary);
+      }
+
+      /* Statistics Page */
+      .stats-page {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .stats-header {
+        margin-bottom: 30px;
+      }
+
+      .stats-header h1 {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .stats-header p {
+        color: var(--gray);
+      }
+
+      .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .chart-container {
+        background: var(--light);
+        border-radius: 12px;
+        padding: 25px;
+      }
+
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .chart-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .chart {
+        height: 250px;
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .chart-bar {
+        flex: 1;
+        background: linear-gradient(to top, var(--primary), var(--secondary));
+        border-radius: 8px 8px 0 0;
+        position: relative;
+        min-height: 10px;
+      }
+
+      .chart-label {
+        position: absolute;
+        bottom: -25px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      .chart-value {
+        position: absolute;
+        top: -25px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .stats-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .summary-item {
+        text-align: center;
+        padding: 20px;
+        background: var(--light);
+        border-radius: 12px;
+      }
+
+      .summary-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .summary-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      /* Settings Page */
+      .settings-page {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .settings-header {
+        margin-bottom: 30px;
+      }
+
+      .settings-header h1 {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .settings-header p {
+        color: var(--gray);
+      }
+
+      .settings-section {
+        margin-bottom: 40px;
+      }
+
+      .settings-section h2 {
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--light);
+      }
+
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        margin-bottom: 15px;
+        background: var(--light);
+        border-radius: 12px;
+      }
+
+      .setting-info h3 {
+        font-size: 1rem;
+        color: var(--dark);
+        margin-bottom: 5px;
+      }
+
+      .setting-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 50px;
+        height: 26px;
+      }
+
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .toggle-slider {
+        background-color: var(--success);
+      }
+
+      input:checked + .toggle-slider:before {
+        transform: translateX(24px);
+      }
+
+      .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: var(--light);
+        border-radius: 12px;
+      }
+
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+      }
+
+      .profile-info h2 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 5px;
+      }
+
+      .profile-info p {
+        color: var(--gray);
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+      }
+
+      .modal-content {
+        background-color: white;
+        border-radius: 20px;
+        padding: 40px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--gray);
+        transition: color 0.3s;
+      }
+
+      .close-btn:hover {
+        color: var(--dark);
+      }
+
+      .upload-area {
+        border: 3px dashed var(--gray-light);
+        border-radius: 16px;
+        padding: 50px 30px;
+        text-align: center;
+        margin-bottom: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .upload-area:hover,
+      .upload-area.dragover {
+        border-color: var(--primary);
+        background: rgba(99, 102, 241, 0.05);
+      }
+
+      .upload-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .upload-text {
+        color: var(--gray);
+        margin-bottom: 10px;
+        font-size: 1rem;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .modal-btn {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .modal-btn.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .modal-btn.primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .modal-btn.secondary {
+        background: var(--gray-light);
+        color: var(--dark);
+      }
+
+      .modal-btn.secondary:hover {
+        background: var(--gray);
+        color: white;
+      }
+
+      /* Notification */
+      .notification {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        padding: 18px 24px;
+        background: var(--success);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        z-index: 1001;
+        display: none;
+        animation: slideIn 0.3s ease-out;
+        font-weight: 500;
+      }
+
+      .notification.error {
+        background: var(--danger);
+      }
+
+      .notification.info {
+        background: var(--primary);
+      }
+
+      /* Animations */
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(30px, -50px) rotate(120deg);
+        }
+        66% {
+          transform: translate(-20px, 20px) rotate(240deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(360deg);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes ripple {
+        0% {
+          transform: scale(0, 0);
+          opacity: 1;
+        }
+        20% {
+          transform: scale(25, 25);
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(40, 40);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .card {
+          flex-direction: column;
+          max-width: 600px;
+          min-height: auto;
+        }
+
+        .animated-side {
+          min-width: 100%;
+          padding: 30px;
+        }
+
+        .form-side {
+          min-width: 100%;
+          padding: 40px 30px;
+        }
+
+        .animated-logo {
+          font-size: 2.8rem;
+        }
+
+        .form-title {
+          font-size: 2rem;
+        }
+
+        .dashboard-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          padding: 20px;
+        }
+
+        .sidebar-header {
+          margin-bottom: 20px;
+        }
+
+        .nav-items {
+          display: flex;
+          overflow-x: auto;
+          gap: 10px;
+          margin-bottom: 20px;
+        }
+
+        .nav-item {
+          white-space: nowrap;
+          margin: 0;
+        }
+
+        .main-content {
+          padding: 30px 20px;
+        }
+
+        .dashboard-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+
+        .quick-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .search-box {
+          width: 100%;
+        }
+
+        .file-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .charts-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .file-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .card {
+          border-radius: 20px;
+        }
+
+        .animated-side {
+          padding: 25px;
+        }
+
+        .form-side {
+          padding: 35px 25px;
+        }
+
+        .form-title {
+          font-size: 1.8rem;
+        }
+
+        .form-subtitle {
+          font-size: 1rem;
+        }
+
+        .animated-features {
+          padding: 20px;
+        }
+
+        .social-login {
+          flex-direction: column;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+          flex-direction: column;
+        }
+
+        .action-btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .modal-content {
+          padding: 30px 20px;
+          width: 95%;
+        }
+
+        .modal-actions {
+          flex-direction: column;
+        }
+
+        .files-actions {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .files-filter {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .setting-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 10px;
+        }
+
+        .card {
+          border-radius: 16px;
+        }
+
+        .animated-logo {
+          font-size: 2.2rem;
+        }
+
+        .form-title {
+          font-size: 1.6rem;
+        }
+
+        .form-input {
+          padding: 14px 20px 14px 45px;
+        }
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Login/Register Section -->
+    <div class="container" id="loginContainer">
+      <div class="card">
+        <!-- Animated Background Side -->
+        <div class="animated-side">
+          <div class="animated-background">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+          </div>
+
+          <div class="animated-content">
+            <div class="animated-logo">WEB Mekii</div>
+            <div class="animated-tagline">
+              Solusi penyimpanan file atau dokumen yang pribadi yang aman dan
+              damai.
+            </div>
+
+            <div class="animated-features">
+              <div class="animated-feature">
+                <span>🔒</span>
+                <span>Keamanan tingkat tinggi</span>
+              </div>
+              <div class="animated-feature">
+                <span>⚡</span>
+                <span>Akses cepat kapan saja</span>
+              </div>
+              <div class="animated-feature">
+                <span>📱</span>
+                <span>Kompatibel semua perangkat</span>
+              </div>
+              <div class="animated-feature">
+                <span>🔄</span>
+                <span>Sync otomatis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-side">
+          <div class="form-switch-container">
+            <div class="form-switch-wrapper" id="formSwitchWrapper">
+              <!-- Login Form -->
+              <div class="form-container" id="loginForm">
+                <div class="form-header">
+                  <div class="form-logo">WEB Mekii</div>
+                  <h3 class="form-title">Selamat Datang Kembali</h3>
+                  <p class="form-subtitle">
+                    Masuk ke akun Anda untuk mengelola file
+                  </p>
+                </div>
+
+                <div class="social-login">
+                  <button class="social-btn google" type="button">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                  </button>
+                  <button class="social-btn github" type="button">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                  </button>
+                </div>
+
+                <div
+                  style="
+                    text-align: center;
+                    margin: 25px 0;
+                    color: var(--gray);
+                    position: relative;
+                  "
+                >
+                  <span
+                    style="
+                      background: white;
+                      padding: 0 15px;
+                      position: relative;
+                      z-index: 2;
+                    "
+                    >atau gunakan email</span
+                  >
+                  <div
+                    style="
+                      position: absolute;
+                      top: 50%;
+                      left: 0;
+                      right: 0;
+                      height: 1px;
+                      background: var(--gray-light);
+                      z-index: 1;
+                    "
+                  ></div>
+                </div>
+
+                <form id="loginFormElement">
+                  <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email</label>
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">✉️</span>
+                      <input
+                        type="email"
+                        id="loginEmail"
+                        class="form-input"
+                        placeholder="Masukkan email Anda"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="loginPassword"
+                      >Password</label
+                    >
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">🔒</span>
+                      <input
+                        type="password"
+                        id="loginPassword"
+                        class="form-input"
+                        placeholder="Masukkan password Anda"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        id="loginPasswordToggle"
+                      >
+                        <i class="far fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style="text-align: right; margin-bottom: 20px">
+                    <span
+                      class="form-link"
+                      style="font-size: 0.9rem"
+                      id="forgotPassword"
+                      >Lupa password?</span
+                    >
+                  </div>
+
+                  <button type="submit" class="login-btn" id="loginSubmitBtn">
+                    <span id="loginBtnText">Login ke Akun</span>
+                  </button>
+                </form>
+
+                <div class="form-footer">
+                  <p>
+                    Belum punya akun?
+                    <span class="form-link" id="goToRegister"
+                      >Daftar di sini</span
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <!-- Register Form -->
+              <div class="form-container" id="registerForm">
+                <div class="form-header">
+                  <div class="form-logo">WEB Mekii</div>
+                  <h3 class="form-title">Buat Akun Baru</h3>
+                  <p class="form-subtitle">
+                    Bergabung dengan WEB Mekii sekarang
+                  </p>
+                </div>
+
+                <div class="social-login">
+                  <button class="social-btn google" type="button">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                  </button>
+                  <button class="social-btn github" type="button">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                  </button>
+                </div>
+
+                <div
+                  style="
+                    text-align: center;
+                    margin: 25px 0;
+                    color: var(--gray);
+                    position: relative;
+                  "
+                >
+                  <span
+                    style="
+                      background: white;
+                      padding: 0 15px;
+                      position: relative;
+                      z-index: 2;
+                    "
+                    >atau gunakan email</span
+                  >
+                  <div
+                    style="
+                      position: absolute;
+                      top: 50%;
+                      left: 0;
+                      right: 0;
+                      height: 1px;
+                      background: var(--gray-light);
+                      z-index: 1;
+                    "
+                  ></div>
+                </div>
+
+                <form id="registerFormElement">
+                  <div class="form-group">
+                    <label class="form-label" for="registerName"
+                      >Nama Lengkap</label
+                    >
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">👤</span>
+                      <input
+                        type="text"
+                        id="registerName"
+                        class="form-input"
+                        placeholder="Masukkan nama lengkap Anda"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="registerEmail">Email</label>
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">✉️</span>
+                      <input
+                        type="email"
+                        id="registerEmail"
+                        class="form-input"
+                        placeholder="Masukkan email Anda"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="registerPassword"
+                      >Password</label
+                    >
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">🔒</span>
+                      <input
+                        type="password"
+                        id="registerPassword"
+                        class="form-input"
+                        placeholder="Minimal 8 karakter"
+                        minlength="8"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        id="registerPasswordToggle"
+                      >
+                        <i class="far fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="registerConfirmPassword"
+                      >Konfirmasi Password</label
+                    >
+                    <div class="form-input-wrapper">
+                      <span class="form-icon">🔒</span>
+                      <input
+                        type="password"
+                        id="registerConfirmPassword"
+                        class="form-input"
+                        placeholder="Ulangi password Anda"
+                        minlength="8"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        id="registerConfirmPasswordToggle"
+                      >
+                        <i class="far fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="login-btn"
+                    id="registerSubmitBtn"
+                  >
+                    <span id="registerBtnText">Buat Akun</span>
+                  </button>
+                </form>
+
+                <div class="form-footer">
+                  <p>
+                    Sudah punya akun?
+                    <span class="form-link" id="goToLogin">Login di sini</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard-section" style="display: none">
+      <!-- Dashboard content will be loaded here dynamically -->
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Modals (hidden by default) -->
+    <div class="modal" id="uploadModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Upload File</h3>
+          <button class="close-btn" id="closeUploadModal">&times;</button>
+        </div>
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📁</div>
+          <p class="upload-text">Klik atau seret file ke sini untuk upload</p>
+          <p class="upload-text">Maksimal 50MB per file</p>
+          <input type="file" id="fileInput" class="file-input" multiple />
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn secondary" id="cancelUpload">Batal</button>
+          <button class="modal-btn primary" id="confirmUpload">
+            Upload File
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Konfirmasi Hapus</h3>
+          <button class="close-btn" id="closeDeleteModal">&times;</button>
+        </div>
+        <p style="margin-bottom: 30px; color: var(--dark)">
+          Apakah Anda yakin ingin menghapus file
+          <strong id="fileNameToDelete"></strong>?
+        </p>
+        <p class="upload-text" style="margin-bottom: 30px">
+          Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div class="modal-actions">
+          <button class="modal-btn secondary" id="cancelDelete">Batal</button>
+          <button
+            class="modal-btn primary"
+            style="background: var(--danger)"
+            id="confirmDelete"
+          >
+            Hapus File
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =====================
+      // DATA PERSISTENCE FUNCTIONS
+      // =====================
+
+      // Load data from localStorage
+      function loadUsers() {
+        const savedUsers = localStorage.getItem("webgacor_users");
+        return savedUsers ? JSON.parse(savedUsers) : [];
+      }
+
+      function loadFiles() {
+        const savedFiles = localStorage.getItem("webgacor_files");
+        return savedFiles ? JSON.parse(savedFiles) : [];
+      }
+
+      function loadCurrentUser() {
+        const savedUser = localStorage.getItem("webgacor_current_user");
+        return savedUser ? JSON.parse(savedUser) : null;
+      }
+
+      // Save data to localStorage
+      function saveUsers(users) {
+        localStorage.setItem("webgacor_users", JSON.stringify(users));
+      }
+
+      function saveFiles(files) {
+        localStorage.setItem("webgacor_files", JSON.stringify(files));
+      }
+
+      function saveCurrentUser(user) {
+        if (user) {
+          localStorage.setItem("webgacor_current_user", JSON.stringify(user));
+        } else {
+          localStorage.removeItem("webgacor_current_user");
+        }
+      }
+
+      // =====================
+      // INITIALIZE DATA
+      // =====================
+
+      let users = loadUsers();
+      let files = loadFiles();
+      let currentUser = loadCurrentUser();
+      let filesToUpload = [];
+
+      // =====================
+      // LOGIN/REGISTER FUNCTIONS
+      // =====================
+
+      // DOM Elements for login/register
+      const loginContainer = document.getElementById("loginContainer");
+      const loginFormElement = document.getElementById("loginFormElement");
+      const registerFormElement = document.getElementById(
+        "registerFormElement"
+      );
+      const loginBtn = document.getElementById("loginSubmitBtn");
+      const registerBtn = document.getElementById("registerSubmitBtn");
+      const goToRegister = document.getElementById("goToRegister");
+      const goToLogin = document.getElementById("goToLogin");
+      const formSwitchWrapper = document.getElementById("formSwitchWrapper");
+      const notification = document.getElementById("notification");
+      const dashboardSection = document.getElementById("dashboardSection");
+
+      // Password toggle functions
+      function setupPasswordToggle(toggleId, inputId) {
+        const toggle = document.getElementById(toggleId);
+        const input = document.getElementById(inputId);
+        const icon = toggle.querySelector("i");
+
+        toggle.addEventListener("click", function () {
+          if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+          } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+          }
+        });
+      }
+
+      // Setup password toggles
+      setupPasswordToggle("loginPasswordToggle", "loginPassword");
+      setupPasswordToggle("registerPasswordToggle", "registerPassword");
+      setupPasswordToggle(
+        "registerConfirmPasswordToggle",
+        "registerConfirmPassword"
+      );
+
+      // Form switching
+      goToRegister.addEventListener("click", function (e) {
+        e.preventDefault();
+        formSwitchWrapper.style.transform = "translateX(-50%)";
+        showNotification("Silakan isi form registrasi", "info");
+      });
+
+      goToLogin.addEventListener("click", function (e) {
+        e.preventDefault();
+        formSwitchWrapper.style.transform = "translateX(0)";
+        showNotification("Silakan login ke akun Anda", "info");
+      });
+
+      // Notification function
+      function showNotification(message, type = "info") {
+        notification.textContent = message;
+        notification.className = "notification";
+        if (type === "error") {
+          notification.classList.add("error");
+        } else if (type === "success") {
+          notification.classList.add("success");
+        } else {
+          notification.classList.add("info");
+        }
+        notification.style.display = "block";
+
+        setTimeout(() => {
+          notification.style.display = "none";
+        }, 3000);
+      }
+
+      // Login functionality
+      loginFormElement.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        if (!email || !password) {
+          showNotification("Harap isi semua field", "error");
+          return;
+        }
+
+        const originalText = loginBtn.innerHTML;
+        loginBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+        loginBtn.disabled = true;
+
+        setTimeout(() => {
+          const user = users.find(
+            (u) => u.email === email && u.password === password
+          );
+
+          if (user) {
+            currentUser = user;
+            saveCurrentUser(currentUser);
+            showNotification("Login berhasil!", "success");
+
+            setTimeout(() => {
+              loginContainer.style.display = "none";
+              loadDashboard();
+              dashboardSection.style.display = "block";
+            }, 1000);
+          } else {
+            showNotification("Email atau password salah", "error");
+          }
+
+          loginBtn.innerHTML = originalText;
+          loginBtn.disabled = false;
+        }, 1500);
+      });
+
+      // Register functionality
+      registerFormElement.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("registerName").value;
+        const email = document.getElementById("registerEmail").value;
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword = document.getElementById(
+          "registerConfirmPassword"
+        ).value;
+
+        if (!name || !email || !password || !confirmPassword) {
+          showNotification("Harap isi semua field", "error");
+          return;
+        }
+
+        if (password.length < 8) {
+          showNotification("Password minimal 8 karakter", "error");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showNotification("Password tidak cocok", "error");
+          return;
+        }
+
+        const existingUser = users.find((u) => u.email === email);
+        if (existingUser) {
+          showNotification("Email sudah terdaftar", "error");
+          return;
+        }
+
+        const originalText = registerBtn.innerHTML;
+        registerBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Membuat Akun...';
+        registerBtn.disabled = true;
+
+        setTimeout(() => {
+          const newUser = {
+            id: Date.now(),
+            name,
+            email,
+            password,
+            settings: {
+              notifications: true,
+              autoSave: true,
+              darkMode: false,
+              twoFactor: false,
+              biometric: false,
+            },
+          };
+
+          users.push(newUser);
+          saveUsers(users);
+
+          currentUser = newUser;
+          saveCurrentUser(currentUser);
+
+          showNotification("Registrasi berhasil!", "success");
+          registerFormElement.reset();
+
+          setTimeout(() => {
+            goToLogin.click();
+          }, 500);
+
+          registerBtn.innerHTML = originalText;
+          registerBtn.disabled = false;
+        }, 1500);
+      });
+
+      // Social login buttons
+      document.querySelectorAll(".social-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const platform = this.classList.contains("google")
+            ? "Google"
+            : "GitHub";
+          const originalHTML = this.innerHTML;
+          this.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menghubungkan...`;
+          this.disabled = true;
+
+          setTimeout(() => {
+            showNotification(`Login dengan ${platform} (Demo saja)`, "info");
+            this.innerHTML = originalHTML;
+            this.disabled = false;
+          }, 1500);
+        });
+      });
+
+      // Forgot password
+      document
+        .getElementById("forgotPassword")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          const email = prompt("Masukkan email Anda untuk reset password:");
+          if (email) {
+            showNotification(
+              `Link reset password telah dikirim ke ${email}`,
+              "info"
+            );
+          }
+        });
+
+      // =====================
+      // DASHBOARD FUNCTIONS
+      // =====================
+
+      // Dashboard navigation functions
+      function showPage(pageId) {
+        document.querySelectorAll(".page-content").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        const pageToShow = document.getElementById(pageId);
+        if (pageToShow) {
+          pageToShow.classList.add("active");
+        }
+      }
+
+      function setActiveNav(activeItem) {
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+        activeItem.classList.add("active");
+      }
+
+      // File type and icon functions
+      function getFileType(filename) {
+        const ext = filename.split(".").pop().toLowerCase();
+        if (["pdf"].includes(ext)) return "PDF";
+        if (["doc", "docx"].includes(ext)) return "DOC";
+        if (["jpg", "jpeg", "png", "gif", "bmp", "svg"].includes(ext))
+          return "Gambar";
+        if (["zip", "rar", "7z", "tar", "gz"].includes(ext)) return "Archive";
+        if (["mp4", "avi", "mov", "wmv", "mkv"].includes(ext)) return "Video";
+        if (["mp3", "wav", "aac", "flac"].includes(ext)) return "Audio";
+        if (["xls", "xlsx", "csv"].includes(ext)) return "Spreadsheet";
+        if (["ppt", "pptx"].includes(ext)) return "Presentasi";
+        return "File";
+      }
+
+      function getFileIcon(fileType) {
+        const icons = {
+          PDF: "📄",
+          DOC: "📝",
+          Gambar: "🖼️",
+          Archive: "📦",
+          Video: "🎬",
+          Audio: "🎵",
+          Spreadsheet: "📊",
+          Presentasi: "📽️",
+          File: "📎",
+        };
+        return icons[fileType] || "📎";
+      }
+
+      // Update dashboard stats
+      function updateStats() {
+        const userFiles = files.filter(
+          (file) => file.owner === currentUser?.name
+        );
+
+        if (document.getElementById("totalFilesCount")) {
+          document.getElementById("totalFilesCount").textContent =
+            userFiles.length;
+
+          const totalSize = userFiles.reduce(
+            (sum, file) => sum + parseFloat(file.size),
+            0
+          );
+          document.getElementById("totalSizeCount").textContent =
+            totalSize.toFixed(1) + " MB";
+
+          if (userFiles.length > 0) {
+            const lastFile = userFiles[userFiles.length - 1];
+            document.getElementById("lastUpload").textContent =
+              lastFile.uploadDate;
+          } else {
+            document.getElementById("lastUpload").textContent = "-";
+          }
+
+          const uniqueTypes = [...new Set(userFiles.map((file) => file.type))];
+          document.getElementById("fileTypes").textContent = uniqueTypes.length;
+        }
+      }
+
+      // Render file list for dashboard
+      function renderFileList(searchTerm = "") {
+        const fileListContainer = document.getElementById("fileListContainer");
+        if (!fileListContainer) return;
+
+        let userFiles = files.filter(
+          (file) => file.owner === currentUser?.name
+        );
+
+        if (searchTerm) {
+          userFiles = userFiles.filter(
+            (file) =>
+              file.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              file.type.toLowerCase().includes(searchTerm.toLowerCase())
+          );
+        }
+
+        userFiles.sort((a, b) => b.id - a.id);
+        const recentFiles = userFiles.slice(0, 6);
+
+        if (recentFiles.length === 0) {
+          fileListContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📁</div>
+              <h3>Tidak ada file</h3>
+              <p>${
+                searchTerm
+                  ? "Tidak ditemukan file yang sesuai"
+                  : "Upload file pertama Anda"
+              }</p>
+            </div>
+          `;
+          return;
+        }
+
+        let fileListHTML = "";
+
+        recentFiles.forEach((file) => {
+          fileListHTML += `
+            <div class="file-card">
+              <div class="file-header">
+                <div class="file-icon">${getFileIcon(file.type)}</div>
+                <div class="file-actions">
+                  <button class="file-btn download" data-name="${
+                    file.name
+                  }">⬇️</button>
+                  <button class="file-btn delete" data-name="${
+                    file.name
+                  }">🗑️</button>
+                </div>
+              </div>
+              <div class="file-name">${file.name}</div>
+              <div class="file-meta">
+                <span>${file.type}</span>
+                <span>${file.size} MB</span>
+                <span>${file.uploadDate}</span>
+              </div>
+            </div>
+          `;
+        });
+
+        fileListContainer.innerHTML = fileListHTML;
+
+        document.querySelectorAll(".file-btn.download").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const fileName = this.getAttribute("data-name");
+            showNotification(`Mengunduh ${fileName}...`, "info");
+          });
+        });
+
+        document.querySelectorAll(".file-btn.delete").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const fileName = this.getAttribute("data-name");
+            document.getElementById("fileNameToDelete").textContent = fileName;
+            document.getElementById("deleteModal").style.display = "flex";
+          });
+        });
+      }
+
+      // Load files page
+      function loadFilesPage(searchTerm = "") {
+        const filesTableBody = document.getElementById("filesTableBody");
+        if (!filesTableBody) return;
+
+        let userFiles = files.filter(
+          (file) => file.owner === currentUser?.name
+        );
+
+        if (searchTerm) {
+          userFiles = userFiles.filter(
+            (file) =>
+              file.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              file.type.toLowerCase().includes(searchTerm.toLowerCase())
+          );
+        }
+
+        userFiles.sort((a, b) => b.id - a.id);
+
+        if (userFiles.length === 0) {
+          filesTableBody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 40px; color: var(--gray);">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📁</div>
+                <h3 style="margin-bottom: 10px;">Tidak ada file</h3>
+                <p>${
+                  searchTerm
+                    ? "Tidak ditemukan file yang sesuai"
+                    : "Upload file pertama Anda"
+                }</p>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        let tableHTML = "";
+
+        userFiles.forEach((file) => {
+          tableHTML += `
+            <tr>
+              <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 1.2rem;">${getFileIcon(
+                    file.type
+                  )}</span>
+                  <span>${file.name}</span>
+                </div>
+              </td>
+              <td>${file.type}</td>
+              <td>${file.size} MB</td>
+              <td>${file.uploadDate}</td>
+              <td>
+                <button class="file-btn download" data-name="${
+                  file.name
+                }" style="padding: 6px 12px; margin-right: 5px;">⬇️</button>
+                <button class="file-btn delete" data-name="${
+                  file.name
+                }" style="padding: 6px 12px;">🗑️</button>
+              </td>
+            </tr>
+          `;
+        });
+
+        filesTableBody.innerHTML = tableHTML;
+
+        // Add event listeners to buttons
+        document.querySelectorAll(".file-btn.download").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const fileName = this.getAttribute("data-name");
+            showNotification(`Mengunduh ${fileName}...`, "info");
+          });
+        });
+
+        document.querySelectorAll(".file-btn.delete").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const fileName = this.getAttribute("data-name");
+            document.getElementById("fileNameToDelete").textContent = fileName;
+            document.getElementById("deleteModal").style.display = "flex";
+          });
+        });
+      }
+
+      // Load stats page
+      function loadStatsPage() {
+        const userFiles = files.filter(
+          (file) => file.owner === currentUser?.name
+        );
+
+        // Update summary stats
+        if (document.getElementById("statsTotalFiles")) {
+          document.getElementById("statsTotalFiles").textContent =
+            userFiles.length;
+
+          const totalSize = userFiles.reduce(
+            (sum, file) => sum + parseFloat(file.size),
+            0
+          );
+          document.getElementById("statsTotalSize").textContent =
+            totalSize.toFixed(1) + " MB";
+
+          const avgSize =
+            userFiles.length > 0 ? totalSize / userFiles.length : 0;
+          document.getElementById("statsAvgSize").textContent =
+            avgSize.toFixed(1) + " MB";
+
+          // Calculate days active
+          const uploadDates = userFiles.map(
+            (file) => new Date(file.uploadDate)
+          );
+          const uniqueDates = [
+            ...new Set(uploadDates.map((date) => date.toDateString())),
+          ];
+          document.getElementById("statsDaysActive").textContent =
+            uniqueDates.length;
+
+          // Create charts
+          updateCharts(userFiles);
+        }
+      }
+
+      // Update charts
+      function updateCharts(userFiles) {
+        const fileTypeChart = document.getElementById("fileTypeChart");
+        const activityChart = document.getElementById("activityChart");
+
+        if (!fileTypeChart || !activityChart) return;
+
+        // File type distribution
+        const fileTypes = {};
+        userFiles.forEach((file) => {
+          fileTypes[file.type] = (fileTypes[file.type] || 0) + 1;
+        });
+
+        const typeLabels = Object.keys(fileTypes);
+        const typeValues = Object.values(fileTypes);
+
+        let typeChartHTML = "";
+        if (typeLabels.length > 0) {
+          const maxValue = Math.max(...typeValues);
+          typeLabels.forEach((label, index) => {
+            const height = (typeValues[index] / maxValue) * 100;
+            typeChartHTML += `
+              <div class="chart-bar" style="height: ${height}%">
+                <div class="chart-value">${typeValues[index]}</div>
+                <div class="chart-label">${label}</div>
+              </div>
+            `;
+          });
+        }
+        fileTypeChart.innerHTML = typeChartHTML;
+
+        // Activity chart (last 7 days)
+        const last7Days = Array.from({ length: 7 }, (_, i) => {
+          const date = new Date();
+          date.setDate(date.getDate() - (6 - i));
+          return date.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+          });
+        });
+
+        let activityChartHTML = "";
+        last7Days.forEach((day) => {
+          const dayFiles = userFiles.filter((file) => file.uploadDate === day);
+          const height = dayFiles.length * 20;
+          activityChartHTML += `
+            <div class="chart-bar" style="height: ${height}px">
+              <div class="chart-value">${dayFiles.length}</div>
+              <div class="chart-label">${day}</div>
+            </div>
+          `;
+        });
+        activityChart.innerHTML = activityChartHTML;
+      }
+
+      // Handle file upload
+      function handleFileUpload(fileList) {
+        if (!fileList || fileList.length === 0) return;
+
+        const validFiles = Array.from(fileList).filter((file) => {
+          if (file.size > 50 * 1024 * 1024) {
+            showNotification(
+              `File ${file.name} terlalu besar (maks 50MB)`,
+              "error"
+            );
+            return false;
+          }
+          return true;
+        });
+
+        if (validFiles.length === 0) return;
+
+        showNotification(`Mengupload ${validFiles.length} file...`, "info");
+
+        setTimeout(() => {
+          validFiles.forEach((file) => {
+            const fileType = getFileType(file.name);
+            const fileSize = (file.size / (1024 * 1024)).toFixed(2);
+            const uploadDate = new Date().toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            });
+
+            const newFile = {
+              id: Date.now(),
+              name: file.name,
+              type: fileType,
+              size: fileSize,
+              uploadDate: uploadDate,
+              owner: currentUser?.name || "User",
+            };
+
+            files.push(newFile);
+          });
+
+          saveFiles(files);
+          updateStats();
+          renderFileList();
+          showNotification(
+            `Berhasil mengupload ${validFiles.length} file`,
+            "success"
+          );
+
+          // Clear file input
+          const fileInput = document.getElementById("uploadPageInput");
+          if (fileInput) fileInput.value = "";
+
+          // Close modal if open
+          const uploadModal = document.getElementById("uploadModal");
+          if (uploadModal.style.display === "flex") {
+            uploadModal.style.display = "none";
+          }
+        }, 1500);
+      }
+
+      // Load dashboard
+      function loadDashboard() {
+        const dashboardHTML = `
+          <div class="dashboard-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+              <div class="sidebar-header">
+                <div class="sidebar-logo">WEB Mekii</div>
+                <div class="sidebar-subtitle">File Storage</div>
+              </div>
+              
+              <div class="nav-items">
+                <a class="nav-item active" id="navDashboard" data-page="dashboardPage">
+                  <span class="nav-icon">📊</span>
+                  <span>Dashboard</span>
+                </a>
+                <a class="nav-item" id="navFiles" data-page="filesPage">
+                  <span class="nav-icon">📁</span>
+                  <span>File Saya</span>
+                </a>
+                <a class="nav-item" id="navUpload" data-page="uploadPage">
+                  <span class="nav-icon">📤</span>
+                  <span>Upload</span>
+                </a>
+                <a class="nav-item" id="navStats" data-page="statsPage">
+                  <span class="nav-icon">📈</span>
+                  <span>Statistik</span>
+                </a>
+                <a class="nav-item" id="navSettings" data-page="settingsPage">
+                  <span class="nav-icon">⚙️</span>
+                  <span>Pengaturan</span>
+                </a>
+              </div>
+
+              <button class="logout-btn" id="logoutBtn">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+              </button>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+              <!-- Dashboard Header -->
+              <div class="dashboard-header">
+                <div class="greeting">
+                  <h1 id="userGreeting">Selamat Datang!</h1>
+                  <p id="currentDate">Mengelola file dengan mudah dan aman</p>
+                </div>
+                
+                <div class="quick-actions">
+                  <button class="action-btn primary" id="mainUploadBtn">
+                    <span>📁</span>
+                    <span>Upload File</span>
+                  </button>
+                  <button class="action-btn secondary" id="refreshBtn">
+                    <span>🔄</span>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Page Content -->
+              <!-- Dashboard Page -->
+              <div id="dashboardPage" class="page-content active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-header">
+                      <div class="stat-value" id="totalFilesCount">0</div>
+                      <div class="stat-icon blue">📁</div>
+                    </div>
+                    <div class="stat-label">Total File</div>
+                  </div>
+                  
+                  <div class="stat-card">
+                    <div class="stat-header">
+                      <div class="stat-value" id="totalSizeCount">0 MB</div>
+                      <div class="stat-icon green">💾</div>
+                    </div>
+                    <div class="stat-label">Total Penyimpanan</div>
+                  </div>
+                  
+                  <div class="stat-card">
+                    <div class="stat-header">
+                      <div class="stat-value" id="lastUpload">-</div>
+                      <div class="stat-icon orange">🕒</div>
+                    </div>
+                    <div class="stat-label">Upload Terakhir</div>
+                  </div>
+                  
+                  <div class="stat-card">
+                    <div class="stat-header">
+                      <div class="stat-value" id="fileTypes">0</div>
+                      <div class="stat-icon red">📄</div>
+                    </div>
+                    <div class="stat-label">Jenis File</div>
+                  </div>
+                </div>
+
+                <!-- File Section -->
+                <div class="file-section">
+                  <div class="section-header">
+                    <h2>File Terbaru</h2>
+                    <div class="search-box">
+                      <span class="search-icon">🔍</span>
+                      <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Cari file..."
+                      />
+                    </div>
+                  </div>
+
+                  <div class="file-grid" id="fileListContainer">
+                    <!-- File cards will be dynamically added here -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Files Page -->
+              <div id="filesPage" class="page-content">
+                <div class="files-page">
+                  <div class="files-header">
+                    <h1>File Saya</h1>
+                    <p>Kelola semua file Anda di satu tempat</p>
+                  </div>
+                  
+                  <div class="files-actions">
+                    <div class="files-filter">
+                      <button class="filter-btn active" data-filter="all">Semua</button>
+                      <button class="filter-btn" data-filter="pdf">PDF</button>
+                      <button class="filter-btn" data-filter="image">Gambar</button>
+                      <button class="filter-btn" data-filter="document">Dokumen</button>
+                      <button class="filter-btn" data-filter="archive">Archive</button>
+                    </div>
+                    
+                    <div class="search-box">
+                      <span class="search-icon">🔍</span>
+                      <input
+                        type="text"
+                        class="search-input"
+                        id="filesSearchInput"
+                        placeholder="Cari file..."
+                      />
+                    </div>
+                  </div>
+
+                  <div class="files-list">
+                    <table class="file-table" id="filesTable">
+                      <thead>
+                        <tr>
+                          <th>Nama File</th>
+                          <th>Tipe</th>
+                          <th>Ukuran</th>
+                          <th>Tanggal Upload</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="filesTableBody">
+                        <!-- File rows will be added here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upload Page -->
+              <div id="uploadPage" class="page-content">
+                <div class="upload-page">
+                  <div class="upload-header">
+                    <h1>Upload File</h1>
+                    <p>Upload file Anda dengan mudah dan aman</p>
+                  </div>
+
+                  <div class="upload-zone" id="uploadPageZone">
+                    <div class="upload-zone-icon">📁</div>
+                    <h3 style="margin-bottom: 15px; color: var(--dark);">Drag & Drop File</h3>
+                    <p class="upload-text">Atau klik untuk memilih file</p>
+                    <p class="upload-text">Maksimal 50MB per file</p>
+                    <input type="file" id="uploadPageInput" class="file-input" multiple />
+                  </div>
+
+                  <div class="upload-instructions">
+                    <div class="instruction">
+                      <div class="instruction-icon">📄</div>
+                      <h4>Semua Format</h4>
+                      <p>Support PDF, DOC, JPG, MP4, dll</p>
+                    </div>
+                    <div class="instruction">
+                      <div class="instruction-icon">🔒</div>
+                      <h4>Keamanan</h4>
+                      <p>File Anda terlindungi</p>
+                    </div>
+                    <div class="instruction">
+                      <div class="instruction-icon">⚡</div>
+                      <h4>Upload Cepat</h4>
+                      <p>Proses upload yang cepat</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Statistics Page -->
+              <div id="statsPage" class="page-content">
+                <div class="stats-page">
+                  <div class="stats-header">
+                    <h1>Statistik</h1>
+                    <p>Analisis penggunaan penyimpanan Anda</p>
+                  </div>
+
+                  <div class="charts-grid">
+                    <div class="chart-container">
+                      <div class="chart-header">
+                        <h3 class="chart-title">Penyimpanan per Tipe File</h3>
+                      </div>
+                      <div class="chart" id="fileTypeChart">
+                        <!-- Chart bars will be generated here -->
+                      </div>
+                    </div>
+
+                    <div class="chart-container">
+                      <div class="chart-header">
+                        <h3 class="chart-title">Aktivitas Upload</h3>
+                      </div>
+                      <div class="chart" id="activityChart">
+                        <!-- Chart bars will be generated here -->
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="stats-summary">
+                    <div class="summary-item">
+                      <div class="summary-value" id="statsTotalFiles">0</div>
+                      <div class="summary-label">Total File</div>
+                    </div>
+                    <div class="summary-item">
+                      <div class="summary-value" id="statsTotalSize">0 MB</div>
+                      <div class="summary-label">Total Penyimpanan</div>
+                    </div>
+                    <div class="summary-item">
+                      <div class="summary-value" id="statsAvgSize">0 MB</div>
+                      <div class="summary-label">Rata-rata Ukuran</div>
+                    </div>
+                    <div class="summary-item">
+                      <div class="summary-value" id="statsDaysActive">0</div>
+                      <div class="summary-label">Hari Aktif</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Settings Page -->
+              <div id="settingsPage" class="page-content">
+                <div class="settings-page">
+                  <div class="settings-header">
+                    <h1>Pengaturan</h1>
+                    <p>Kelola preferensi akun Anda</p>
+                  </div>
+
+                  <div class="profile-section">
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+                    <div class="profile-info">
+                      <h2 id="profileName">User</h2>
+                      <p id="profileEmail">user@example.com</p>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h2>Preferensi Akun</h2>
+                    
+                    <div class="setting-item">
+                      <div class="setting-info">
+                        <h3>Notifikasi Email</h3>
+                        <p>Terima notifikasi via email</p>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-item">
+                      <div class="setting-info">
+                        <h3>Auto-save</h3>
+                        <p>Simpan perubahan otomatis</p>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-item">
+                      <div class="setting-info">
+                        <h3>Mode Gelap</h3>
+                        <p>Aktifkan tampilan dark mode</p>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h2>Keamanan</h2>
+                    
+                    <div class="setting-item">
+                      <div class="setting-info">
+                        <h3>Two-Factor Authentication</h3>
+                        <p>Tambah keamanan ekstra untuk akun Anda</p>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-item">
+                      <div class="setting-info">
+                        <h3>Login Biometrik</h3>
+                        <p>Gunakan sidik jari atau face ID</p>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        dashboardSection.innerHTML = dashboardHTML;
+
+        // Update user info
+        if (currentUser) {
+          const initials = currentUser.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase();
+          document.getElementById(
+            "userGreeting"
+          ).textContent = `Halo, ${currentUser.name}!`;
+          document.getElementById("profileAvatar").textContent =
+            initials.substring(0, 2);
+          document.getElementById("profileName").textContent = currentUser.name;
+          document.getElementById("profileEmail").textContent =
+            currentUser.email;
+
+          // Update date
+          const now = new Date();
+          const options = {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          };
+          document.getElementById("currentDate").textContent =
+            now.toLocaleDateString("id-ID", options);
+        }
+
+        // Initialize dashboard functionality
+        initDashboard();
+      }
+
+      // Initialize dashboard functions
+      function initDashboard() {
+        // Update stats
+        updateStats();
+        renderFileList();
+
+        // Navigation
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            const pageId = this.getAttribute("data-page");
+            setActiveNav(this);
+            showPage(pageId);
+
+            // Load specific page data
+            if (pageId === "filesPage") {
+              loadFilesPage();
+            } else if (pageId === "statsPage") {
+              loadStatsPage();
+            }
+          });
+        });
+
+        // Logout
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", function () {
+            currentUser = null;
+            saveCurrentUser(null);
+            dashboardSection.style.display = "none";
+            loginContainer.style.display = "block";
+            showNotification("Logout berhasil", "info");
+          });
+
+        // Refresh button
+        document
+          .getElementById("refreshBtn")
+          ?.addEventListener("click", function () {
+            updateStats();
+            renderFileList();
+            showNotification("Dashboard diperbarui", "info");
+          });
+
+        // Main upload button
+        document
+          .getElementById("mainUploadBtn")
+          ?.addEventListener("click", function () {
+            document.getElementById("uploadModal").style.display = "flex";
+          });
+
+        // Search functionality
+        document
+          .getElementById("searchInput")
+          ?.addEventListener("input", function () {
+            renderFileList(this.value);
+          });
+
+        // Files page search
+        document
+          .getElementById("filesSearchInput")
+          ?.addEventListener("input", function () {
+            loadFilesPage(this.value);
+          });
+
+        // Upload page functionality
+        const uploadPageZone = document.getElementById("uploadPageZone");
+        const uploadPageInput = document.getElementById("uploadPageInput");
+
+        if (uploadPageZone && uploadPageInput) {
+          uploadPageZone.addEventListener("click", () =>
+            uploadPageInput.click()
+          );
+
+          uploadPageZone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            uploadPageZone.classList.add("dragover");
+          });
+
+          uploadPageZone.addEventListener("dragleave", () => {
+            uploadPageZone.classList.remove("dragover");
+          });
+
+          uploadPageZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            uploadPageZone.classList.remove("dragover");
+            handleFileUpload(e.dataTransfer.files);
+          });
+
+          uploadPageInput.addEventListener("change", (e) => {
+            handleFileUpload(e.target.files);
+          });
+        }
+
+        // Modal functionality
+        const closeUploadModal = document.getElementById("closeUploadModal");
+        const cancelUpload = document.getElementById("cancelUpload");
+        const confirmUpload = document.getElementById("confirmUpload");
+        const closeDeleteModal = document.getElementById("closeDeleteModal");
+        const cancelDelete = document.getElementById("cancelDelete");
+        const confirmDelete = document.getElementById("confirmDelete");
+
+        if (closeUploadModal) {
+          closeUploadModal.addEventListener("click", () => {
+            document.getElementById("uploadModal").style.display = "none";
+          });
+        }
+
+        if (cancelUpload) {
+          cancelUpload.addEventListener("click", () => {
+            document.getElementById("uploadModal").style.display = "none";
+          });
+        }
+
+        if (confirmUpload) {
+          confirmUpload.addEventListener("click", () => {
+            const fileInput = document.getElementById("fileInput");
+            if (fileInput.files.length > 0) {
+              handleFileUpload(fileInput.files);
+            }
+          });
+        }
+
+        if (closeDeleteModal) {
+          closeDeleteModal.addEventListener("click", () => {
+            document.getElementById("deleteModal").style.display = "none";
+          });
+        }
+
+        if (cancelDelete) {
+          cancelDelete.addEventListener("click", () => {
+            document.getElementById("deleteModal").style.display = "none";
+          });
+        }
+
+        if (confirmDelete) {
+          confirmDelete.addEventListener("click", function () {
+            const fileName =
+              document.getElementById("fileNameToDelete").textContent;
+            files = files.filter((file) => file.name !== fileName);
+            saveFiles(files);
+            updateStats();
+            renderFileList();
+            showNotification(`File ${fileName} berhasil dihapus`, "success");
+            document.getElementById("deleteModal").style.display = "none";
+          });
+        }
+      }
+
+      // Check if user is already logged in
+      if (currentUser) {
+        loginContainer.style.display = "none";
+        loadDashboard();
+        dashboardSection.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
